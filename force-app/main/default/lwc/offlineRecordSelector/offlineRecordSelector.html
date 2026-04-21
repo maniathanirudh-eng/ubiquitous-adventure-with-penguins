@@ -1,0 +1,111 @@
+<template>
+    <div class="slds-form-element">
+        <label class="slds-form-element__label" for="record-search">
+            Search for Account, Contact, or Lead
+        </label>
+        <div class="slds-form-element__control">
+            <lightning-input
+                id="record-search"
+                type="search"
+                value={searchTerm}
+                placeholder="Type to search..."
+                onchange={handleSearchInput}
+            ></lightning-input>
+        </div>
+    </div>
+
+    <template if:true={isSearching}>
+        <div class="slds-m-top_small">
+            <lightning-spinner
+                alternative-text="Searching"
+                size="small"
+            ></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:true={error}>
+        <div class="slds-m-top_small slds-text-color_error">
+            {error}
+        </div>
+    </template>
+
+    <template if:true={showNoResults}>
+        <div class="slds-m-top_medium slds-text-align_center">
+            <lightning-illustration
+                name="no_results"
+                message="No Offline Records Found"
+                size="small"
+            ></lightning-illustration>
+        </div>
+    </template>
+
+    <template if:true={hasResults}>
+        <div class="slds-m-top_small">
+            <!-- Accounts Section -->
+            <template if:true={showAccounts}>
+                <div class="slds-m-bottom_small">
+                    <h3 class="slds-text-heading_small slds-m-bottom_x-small">Accounts</h3>
+                    <ul class="slds-has-dividers_bottom-space">
+                        <template for:each={searchResults.accounts} for:item="account">
+                            <li key={account.id} class="slds-item">
+                                <button
+                                    class="slds-button slds-button_stretch slds-text-align_left"
+                                    data-id={account.id}
+                                    data-name={account.name}
+                                    data-type={account.type}
+                                    onclick={handleRecordSelect}
+                                >
+                                    <span class="slds-truncate">{account.name}</span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <!-- Contacts Section -->
+            <template if:true={showContacts}>
+                <div class="slds-m-bottom_small">
+                    <h3 class="slds-text-heading_small slds-m-bottom_x-small">Contacts</h3>
+                    <ul class="slds-has-dividers_bottom-space">
+                        <template for:each={searchResults.contacts} for:item="contact">
+                            <li key={contact.id} class="slds-item">
+                                <button
+                                    class="slds-button slds-button_stretch slds-text-align_left"
+                                    data-id={contact.id}
+                                    data-name={contact.name}
+                                    data-type={contact.type}
+                                    onclick={handleRecordSelect}
+                                >
+                                    <span class="slds-truncate">{contact.name}</span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <!-- Leads Section -->
+            <template if:true={showLeads}>
+                <div class="slds-m-bottom_small">
+                    <h3 class="slds-text-heading_small slds-m-bottom_x-small">Leads</h3>
+                    <ul class="slds-has-dividers_bottom-space">
+                        <template for:each={searchResults.leads} for:item="lead">
+                            <li key={lead.id} class="slds-item">
+                                <button
+                                    class="slds-button slds-button_stretch slds-text-align_left"
+                                    data-id={lead.id}
+                                    data-name={lead.name}
+                                    data-type={lead.type}
+                                    onclick={handleRecordSelect}
+                                >
+                                    <span class="slds-truncate">{lead.name}</span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>
